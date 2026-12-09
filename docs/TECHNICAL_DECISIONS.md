@@ -76,3 +76,38 @@ Use `rogal01/tower-defense-godot` as the first candidate foundation for a clean 
 5. Confirmation that its campaign, wave, tower, and enemy systems can be adapted to FRONTLINE's fictional military setting.
 
 If it fails any of these gates, reuse only independently licensed, compatible components and retain FRONTLINE's existing base. Do not copy proprietary assets or introduce ads, billing, analytics, or backend dependencies; the game remains free and offline-first.
+
+
+## TD-007 — Visual direction: realistic-looking 3D with mid-range Android performance
+
+**Status:** Accepted; candidate base remains subject to import/export validation.
+
+The user selected a realistic visual direction and balanced performance on mid-range Android phones. The game remains classic tower defense; there is no directly controlled hero in the core gameplay.
+
+### New 3D candidates inspected
+
+- `GameDevMitchell/Havenspire`: Godot 4.4, complete MIT code license, 3D Path3D enemy route, turret placement, basic waves, currency and health. README identifies KayKit 3D assets, but those assets are not automatically covered by the repository's MIT code license. The project is Forward+ and mouse-input oriented; no Android export preset or mobile controls were found. Best low-risk code starting point among inspected 3D candidates after replacing/clearing asset licensing and porting to the Mobile renderer.
+- `IMARv2/tower-defense-3d`: Godot 4 project with state machines, waves, camera, targeting, grid systems, shaders, and modular VFX. It uses Forward+ and no root license file or Android export preset was found. Do not copy code/assets until explicit reuse permission is established.
+- `wangwei-ying/zombie-city-defense-godot`: Godot 4.3+ and visually ambitious PBR 3D city-defense prototype with GLB models, materials, decals, particles and multiple maps. Its project explicitly uses Forward+ with 4096 shadow maps, SSAO, SSIL, glow and volumetric effects; README describes macOS Metal workflow. No license file, Android export preset, or mobile validation was found. It is a visual reference only, not a safe or suitable direct base for mid-range Android.
+- `MateuszKosowski/Barbarian-Tower-Defense` and `yrubner/TowerDefenseGD`: 3D Godot 4 course/tutorial projects with Path3D enemies, grid placement, turrets, projectiles, and currency. No explicit project license or Android export/mobile input support was found in the inspected repository files. Not selected for code reuse.
+- `weyzin/tower_defense_godot_3d`: simple Godot 4.6 3D grid prototype with five waves and basic meshes. It is explicitly a simple space-themed prototype and does not meet the visual target; no license or Android export preset found.
+
+### Rendering/performance guidance
+
+Godot's official renderer documentation describes Mobile as suited to newer mobile devices and simple 3D scenes, while Forward+ is primarily desktop-oriented and poorly optimized for mobile. Compatibility supports older devices but has fewer advanced 3D features. The official recommended mobile specs for smooth simple 3D projects are around Snapdragon 845 / Exynos 9810 class, but this is not a guarantee for this game.
+
+Therefore FRONTLINE should target Godot 4.x Mobile renderer first, with scalable settings: baked/static lighting where possible, limited dynamic lights and shadow casters, modest texture sizes, LOD/visibility ranges, pooled projectiles and effects, restrained particles, and an adjustable effects/quality preset. Actual performance must be measured on representative Android phones.
+
+### Decision
+
+No inspected repository simultaneously provides realistic 3D military tower-defense gameplay, a clear permissive code-and-asset license, ready Android touch controls/export, and proven mid-range performance.
+
+Keep `Havenspire` as the leading candidate for an isolated technical prototype because its code has an explicit MIT license and its core 3D tower-defense loop is present. Do not merge it into the production branch yet. First:
+1. Audit and replace or separately license its KayKit assets.
+2. Port/test it on the Godot Mobile renderer and confirm the exact Godot version.
+3. Add touch-friendly tower selection/placement, pinch/drag camera controls, and responsive UI.
+4. Build an Android APK and test on a real mid-range device.
+5. Establish the realistic visual target with optimized, properly licensed PBR assets and controlled lighting.
+6. If it cannot meet the performance target, keep its code patterns only and build a lean 3D scene in the existing FRONTLINE repository.
+
+Do not treat screenshots, README feature claims, or desktop execution as proof of Android performance.
